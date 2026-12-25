@@ -4,315 +4,825 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Emmathyst FX | SFX, Props & Fabrication</title>
+<meta name="theme-color" content="#10120f">
+<title>Emmathyst FX | Creative Portfolio</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --bg: #10120f;
+  --cream: #ded9cc;
+  --pink: #f39ac7;
+  --muted: #aaa99f;
 }
 
-html, body {
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-    background: #050806;
-    font-family: Georgia, serif;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
+
+html {
+  background: var(--bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--cream);
+  font-family: Georgia, "Times New Roman", serif;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* NAVIGATION */
+
+nav {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 18px;
+  background: linear-gradient(
+    to bottom,
+    rgba(10,12,10,.9),
+    transparent
+  );
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 23px;
+}
+
+.nav-links a {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d5d1c6;
+  transition: .3s;
+  position: relative;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--pink);
+  text-shadow:
+    0 0 5px var(--pink),
+    0 0 15px rgba(243,154,199,.8);
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--pink);
+  box-shadow: 0 0 8px var(--pink);
+  transition: .3s;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  left: 0;
+  width: 100%;
+}
+
+/* HOMEPAGE */
 
 .hero {
-    position: relative;
-    width: 100%;
-    height: 100vh;
-    height: 100svh;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    isolation: isolate;
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: #171b17;
 }
 
-/* Dark, atmospheric Vervoid background */
-.background {
-    position: absolute;
-    inset: 0;
-    z-index: -3;
-    background-image: url("EmmaEditv2-70.jpeg");
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    filter: brightness(0.34) contrast(1.3) saturate(1.15);
-    transform: scale(1.025);
+.hero-image {
+  position: absolute;
+  inset: 0;
+  background-image: url("EmmaEditv2-70.jpeg");
+  background-size: cover;
+  background-position: center;
+  filter: brightness(.43) contrast(1.3) saturate(1.2);
 }
 
-/* Deep forest shadows */
 .edge-shade {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background:
-        linear-gradient(
-            rgba(3, 7, 4, 0.3),
-            rgba(3, 7, 4, 0.48)
-        ),
-        radial-gradient(
-            ellipse at center,
-            transparent 20%,
-            rgba(2, 5, 3, 0.45) 100%
-        );
-    pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom,
+      rgba(0,0,0,.35),
+      transparent 35%,
+      rgba(0,0,0,.65)),
+    radial-gradient(ellipse at center,
+      transparent 15%,
+      rgba(0,0,0,.6));
 }
 
-/* Moving charcoal mist */
 .mist {
-    position: absolute;
-    inset: -30%;
-    z-index: -1;
-    pointer-events: none;
-    background:
-        radial-gradient(ellipse at 20% 55%,
-        rgba(125, 135, 122, 0.13),
-        transparent 38%),
-        radial-gradient(ellipse at 75% 40%,
-        rgba(100, 115, 100, 0.11),
-        transparent 42%),
-        radial-gradient(ellipse at 55% 85%,
-        rgba(75, 95, 78, 0.12),
-        transparent 40%);
-    filter: blur(38px);
-    animation: mistDrift 24s ease-in-out infinite alternate;
-    opacity: 0.75;
+  position: absolute;
+  inset: 40% -30% -10%;
+  opacity: .3;
+  background:
+    radial-gradient(ellipse at 20% 60%,
+      rgba(180,185,175,.2), transparent 35%),
+    radial-gradient(ellipse at 70% 40%,
+      rgba(180,185,175,.15), transparent 38%),
+    radial-gradient(ellipse at 50% 90%,
+      rgba(160,170,160,.17), transparent 40%);
+  filter: blur(35px);
+  animation: mistMove 20s ease-in-out infinite alternate;
 }
 
 .mist.second {
-    opacity: 0.4;
-    animation: mistDriftTwo 32s ease-in-out infinite alternate;
-    filter: blur(55px);
+  opacity: .18;
+  animation-duration: 28s;
 }
 
-@keyframes mistDrift {
-    from {
-        transform: translate(-4%, 2%) scale(1);
-    }
-    to {
-        transform: translate(5%, -3%) scale(1.12);
-    }
+@keyframes mistMove {
+  from { transform: translate(-4%,0) scale(1); }
+  to { transform: translate(5%,-25px) scale(1.15); }
 }
 
-@keyframes mistDriftTwo {
-    from {
-        transform: translate(5%, -2%) scale(1.1);
-    }
-    to {
-        transform: translate(-5%, 3%) scale(1);
-    }
-}
-
-/* Floating bioluminescent spores */
 .spore {
-    position: absolute;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #e99abc;
-    box-shadow:
-        0 0 5px 2px rgba(255, 135, 195, 0.4),
-        0 0 12px rgba(255, 100, 180, 0.18);
-    opacity: 0;
-    pointer-events: none;
-    animation: floatSpore 13s linear infinite;
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #f5a3d0;
+  box-shadow: 0 0 8px 2px rgba(245,163,208,.55);
+  animation: floatSpore 12s infinite ease-in-out;
 }
-
-.spore:nth-child(1) { left: 8%; top: 75%; animation-delay: 0s; }
-.spore:nth-child(2) { left: 18%; top: 42%; animation-delay: 3s; animation-name: floatLeft; }
-.spore:nth-child(3) { left: 29%; top: 85%; animation-delay: 6s; }
-.spore:nth-child(4) { left: 38%; top: 20%; animation-delay: 2s; animation-name: floatRight; }
-.spore:nth-child(5) { left: 48%; top: 72%; animation-delay: 5s; }
-.spore:nth-child(6) { left: 58%; top: 30%; animation-delay: 8s; animation-name: floatLeft; }
-.spore:nth-child(7) { left: 69%; top: 80%; animation-delay: 1s; }
-.spore:nth-child(8) { left: 79%; top: 48%; animation-delay: 7s; animation-name: floatRight; }
-.spore:nth-child(9) { left: 90%; top: 70%; animation-delay: 4s; }
-.spore:nth-child(10) { left: 14%; top: 15%; animation-delay: 9s; }
-.spore:nth-child(11) { left: 24%; top: 60%; animation-delay: 4s; animation-name: floatLeft; }
-.spore:nth-child(12) { left: 34%; top: 35%; animation-delay: 10s; }
-.spore:nth-child(13) { left: 44%; top: 90%; animation-delay: 2s; animation-name: floatRight; }
-.spore:nth-child(14) { left: 54%; top: 12%; animation-delay: 6s; }
-.spore:nth-child(15) { left: 64%; top: 58%; animation-delay: 11s; }
-.spore:nth-child(16) { left: 74%; top: 18%; animation-delay: 3s; animation-name: floatLeft; }
-.spore:nth-child(17) { left: 84%; top: 88%; animation-delay: 8s; }
-.spore:nth-child(18) { left: 94%; top: 32%; animation-delay: 5s; animation-name: floatRight; }
-.spore:nth-child(19) { left: 5%; top: 50%; animation-delay: 12s; }
-.spore:nth-child(20) { left: 52%; top: 45%; animation-delay: 9s; }
 
 @keyframes floatSpore {
-    0% {
-        transform: translate(0, 25px) scale(0.5);
-        opacity: 0;
-    }
-    20% { opacity: 0.65; }
-    50% {
-        transform: translate(18px, -45px) scale(1);
-        opacity: 0.55;
-    }
-    100% {
-        transform: translate(-8px, -110px) scale(0.6);
-        opacity: 0;
-    }
+  0% { transform: translate(0,20px); opacity: 0; }
+  25% { opacity: .8; }
+  75% { opacity: .5; }
+  100% { transform: translate(35px,-100px); opacity: 0; }
 }
 
-@keyframes floatLeft {
-    0% {
-        transform: translate(0, 20px) scale(0.5);
-        opacity: 0;
-    }
-    20% { opacity: 0.65; }
-    50% {
-        transform: translate(-35px, -45px) scale(1);
-        opacity: 0.55;
-    }
-    100% {
-        transform: translate(-65px, -110px) scale(0.6);
-        opacity: 0;
-    }
+.hero-content {
+  position: relative;
+  z-index: 3;
+  padding: 30px 20px;
 }
 
-@keyframes floatRight {
-    0% {
-        transform: translate(0, 20px) scale(0.5);
-        opacity: 0;
-    }
-    20% { opacity: 0.65; }
-    50% {
-        transform: translate(35px, -45px) scale(1);
-        opacity: 0.55;
-    }
-    100% {
-        transform: translate(65px, -110px) scale(0.6);
-        opacity: 0;
-    }
-}
-
-/* Main studio branding */
-.brand {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    padding: 30px 20px;
-    text-align: center;
-}
-
-h1 {
-    display: inline-block;
-    color: #eee9d9;
-    font-size: clamp(2.5rem, 8.5vw, 7rem);
-    font-weight: 700;
-    letter-spacing: 0.075em;
-    line-height: 1.1;
-    text-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.95),
-        0 0 22px rgba(0, 0, 0, 0.8);
-    animation: greenGlitch 9s infinite;
-}
-
-/* Occasional subtle emerald glitch */
-@keyframes greenGlitch {
-    0%, 91%, 94%, 100% {
-        text-shadow:
-            0 2px 8px rgba(0, 0, 0, 0.95),
-            0 0 22px rgba(0, 0, 0, 0.8);
-    }
-    92% {
-        text-shadow:
-            2px 0 rgba(80, 150, 90, 0.7),
-            -2px 0 rgba(0, 0, 0, 0.8);
-    }
-    93% {
-        text-shadow:
-            -2px 0 rgba(80, 150, 90, 0.65),
-            2px 0 rgba(0, 0, 0, 0.8);
-    }
+.hero h1 {
+  font-size: clamp(42px, 8vw, 90px);
+  font-weight: normal;
+  letter-spacing: 8px;
+  color: var(--cream);
+  text-shadow: 0 4px 25px rgba(0,0,0,.8);
 }
 
 .subtitle {
-    margin-top: 28px;
-    color: #eee9d9;
-    font-size: clamp(0.7rem, 1.7vw, 1.2rem);
-    font-weight: bold;
-    letter-spacing: 0.2em;
-    line-height: 2;
-    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+  margin-top: 18px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
 }
 
-.subtitle span {
-    color: #e99abc;
-    padding: 0 12px;
+.availability {
+  margin-top: 12px;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--pink);
 }
 
-@media (max-width: 600px) {
-    .background {
-        background-position: center center;
-    }
+.scroll-note {
+  margin-top: 65px;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: rgba(255,255,255,.65);
+}
 
-    .brand {
-        padding: 20px 12px;
-    }
+/* PORTFOLIO PAGES */
 
-    h1 {
-        letter-spacing: 0.035em;
-    }
+.page {
+  display: none;
+  min-height: 100svh;
+  padding: 145px 8% 90px;
+  background:
+    radial-gradient(ellipse at 50% 0%,
+      rgba(70,80,65,.13), transparent 65%),
+    var(--bg);
+}
 
-    .subtitle {
-        letter-spacing: 0.1em;
-        margin-top: 20px;
-    }
+.page.show {
+  display: block;
+  animation: pageAppear .5s ease;
+}
 
-    .subtitle span {
-        padding: 0 5px;
-    }
+@keyframes pageAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.page-inner {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.eyebrow {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--pink);
+  margin-bottom: 20px;
+}
+
+.page h2 {
+  font-size: clamp(38px, 6vw, 65px);
+  font-weight: normal;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+  transition: .3s;
+}
+
+.page h2:hover {
+  color: var(--pink);
+  text-shadow: 0 0 15px rgba(243,154,199,.5);
+}
+
+.divider {
+  width: 65px;
+  height: 1px;
+  background: var(--pink);
+  box-shadow: 0 0 10px rgba(243,154,199,.5);
+  margin: 30px 0;
+}
+
+.page-intro {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 720px;
+}
+
+/* PROJECT GALLERY */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 24px;
+  margin-top: 55px;
+}
+
+.project {
+  min-width: 0;
+}
+
+.project-image {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg,#222820,#10120f);
+  border: 1px solid rgba(220,215,200,.12);
+  overflow: hidden;
+  transition: .35s;
+}
+
+.project-image:hover {
+  border-color: var(--pink);
+  box-shadow: 0 0 20px rgba(243,154,199,.15);
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project h3 {
+  font-weight: normal;
+  font-size: 20px;
+  margin-top: 16px;
+  letter-spacing: 1px;
+}
+
+.project p {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+.placeholder-note {
+  color: #77796f;
+  font-size: 12px;
+  font-style: italic;
+  margin-top: 35px;
+}
+
+/* ABOUT */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+  margin-top: 35px;
+}
+
+.about-photo {
+  min-height: 360px;
+  background: linear-gradient(135deg,#263025,#111410);
+  border: 1px solid rgba(220,215,200,.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 25px;
+  color: #92968a;
+  font-size: 13px;
+}
+
+.about-copy p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+  margin-bottom: 18px;
+}
+
+.skills {
+  margin-top: 25px;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  line-height: 2.5;
+  color: var(--pink);
+}
+
+/* AWARDS */
+
+.award-card {
+  margin-top: 45px;
+  max-width: 760px;
+  padding: 35px;
+  border-left: 2px solid var(--pink);
+  background: rgba(255,255,255,.025);
+}
+
+.award-card h3 {
+  font-size: 25px;
+  font-weight: normal;
+  margin-bottom: 15px;
+}
+
+.award-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 40px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.contact-links a {
+  color: var(--pink);
+  transition: .3s;
+}
+
+.contact-links a:hover {
+  text-shadow: 0 0 12px var(--pink);
+}
+
+.contact-email {
+  margin-top: 25px;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* INK TRANSITION */
+
+#ink {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  background: #050605;
+  visibility: hidden;
+  transform: scaleY(0);
+  transform-origin: top;
+  filter: url(#ink-edge);
+}
+
+#ink.cover {
+  visibility: visible;
+  animation: inkCover .7s ease-in forwards;
+}
+
+#ink.reveal {
+  visibility: visible;
+  transform: scaleY(1);
+  transform-origin: bottom;
+  animation: inkReveal .75s ease-out forwards;
+}
+
+@keyframes inkCover {
+  to { transform: scaleY(1); }
+}
+
+@keyframes inkReveal {
+  to { transform: scaleY(0); }
+}
+
+footer {
+  padding: 30px;
+  text-align: center;
+  color: #77796f;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  background: #0b0d0a;
+}
+
+@media(max-width:650px) {
+  .nav-links { gap: 14px 16px; }
+  .nav-links a { font-size: 9px; letter-spacing: 1px; }
+  .hero h1 { letter-spacing: 4px; }
+  .page { padding: 130px 7% 70px; }
+  .gallery { grid-template-columns: 1fr; }
+  .about-layout { grid-template-columns: 1fr; gap: 25px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
 
 <body>
-<main class="hero">
 
-    <div class="background"></div>
-    <div class="edge-shade"></div>
-    <div class="mist"></div>
-    <div class="mist second"></div>
+<svg width="0" height="0" aria-hidden="true"
+     style="position:absolute">
+  <filter id="ink-edge">
+    <feTurbulence type="fractalNoise"
+      baseFrequency=".012 .035"
+      numOctaves="2"
+      seed="8" result="noise"/>
+    <feDisplacementMap in="SourceGraphic"
+      in2="noise" scale="32"/>
+  </filter>
+</svg>
 
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
-    <div class="spore"></div>
+<div id="ink"></div>
 
-    <section class="brand">
-        <h1>EMMATHYST FX</h1>
-        <p class="subtitle">
-            PROPS <span>|</span>
-            FABRICATION <span>|</span>
-            COSTUME <span>|</span>
-            SFX
+<nav>
+  <div class="nav-links">
+    <a href="#home" data-page="home" class="active">HOME</a>
+    <a href="#about" data-page="about">ABOUT</a>
+    <a href="#props" data-page="props">PROPS</a>
+    <a href="#costume" data-page="costume">COSTUME</a>
+    <a href="#fabrication" data-page="fabrication">FABRICATION</a>
+    <a href="#scenic" data-page="scenic">SCENIC</a>
+    <a href="#awards" data-page="awards">AWARDS</a>
+    <a href="#contact" data-page="contact">CONTACT</a>
+  </div>
+</nav>
+
+<!-- HOME -->
+
+<header class="hero" id="home">
+  <div class="hero-image"></div>
+  <div class="edge-shade"></div>
+  <div class="mist"></div>
+  <div class="mist second"></div>
+
+  <div class="spore" style="left:12%;top:75%;animation-delay:0s"></div>
+  <div class="spore" style="left:25%;top:55%;animation-delay:2s"></div>
+  <div class="spore" style="left:37%;top:80%;animation-delay:4s"></div>
+  <div class="spore" style="left:49%;top:60%;animation-delay:1s"></div>
+  <div class="spore" style="left:61%;top:78%;animation-delay:3s"></div>
+  <div class="spore" style="left:72%;top:52%;animation-delay:5s"></div>
+  <div class="spore" style="left:84%;top:73%;animation-delay:2s"></div>
+  <div class="spore" style="left:91%;top:48%;animation-delay:6s"></div>
+
+  <div class="hero-content">
+    <h1>EMMATHYST FX</h1>
+    <p class="subtitle">TRAINEE FABRICATION ARTIST</p>
+    <p class="availability">AVAILABLE FOR WORK &amp; COLLABORATIONS</p>
+    <p class="scroll-note">EXPLORE THE PORTFOLIO ↓</p>
+  </div>
+</header>
+
+<!-- ABOUT -->
+
+<section class="page" id="about">
+  <div class="page-inner">
+    <div class="eyebrow">THE ARTIST BEHIND THE CREATIONS</div>
+    <h2>ABOUT ME</h2>
+    <div class="divider"></div>
+
+    <div class="about-layout">
+      <div class="about-photo">
+        YOUR ARTIST PHOTOGRAPH GOES HERE
+      </div>
+
+      <div class="about-copy">
+        <p>
+          I'm Emma, a creative artist working across props,
+          costume, fabrication and scenic design.
         </p>
-    </section>
+        <p>
+          With an MA in Prosthetics from Falmouth University,
+          I love bringing imaginative ideas to life through
+          hands-on making, experimentation and craftsmanship.
+        </p>
+        <p>
+          From sculpting and casting to sewing, airbrushing
+          and 3D printing, I'm happiest making something
+          wonderful, unusual or a little bit magical.
+        </p>
 
-</main>
+        <div class="skills">
+          SCULPTING · MOULD MAKING · CASTING<br>
+          SILICONE · RESIN · FOAM<br>
+          SEWING · AIRBRUSHING · 3D PRINTING
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPS -->
+
+<section class="page" id="props">
+  <div class="page-inner">
+    <div class="eyebrow">OBJECTS · DETAILS · STORYTELLING</div>
+    <h2>PROPS</h2>
+    <div class="divider"></div>
+    <p class="page-intro">
+      Practical props and imaginative objects, created
+      through sculpting, construction, finishing and
+      hands-on fabrication.
+    </p>
+
+    <div class="gallery">
+      <article class="project">
+        <div class="project-image"></div>
+        <h3>Project title</h3>
+        <p>Add your project description here.</p>
+      </article>
+      <article class="project">
+        <div class="project-image"></div>
+        <h3>Project title</h3>
+        <p>Add your project description here.</p>
+      </article>
+    </div>
+    <p class="placeholder-note">
+      Your project photographs will go here.
+    </p>
+  </div>
+</section>
+
+<!-- COSTUME -->
+
+<section class="page" id="costume">
+  <div class="page-inner">
+    <div class="eyebrow">CHARACTER · TEXTURE · DESIGN</div>
+    <h2>COSTUME</h2>
+    <div class="divider"></div>
+    <p class="page-intro">
+      Costume making, sewing, detailing and creative
+      construction. Exploring materials, textures and
+      character through wearable pieces.
+    </p>
+
+    <div class="gallery">
+      <article class="project">
+        <div class="project-image"></div>
+        <h3>Project title</h3>
+        <p>Add your project description here.</p>
+      </article>
+      <article class="project">
+        <div class="project-image"></div>
+        <h3>Project title</h3>
+        <p>Add your project description here.</p>
+      </article>
+    </div>
+    <p class="placeholder-note">
+      Your costume photographs will go here.
+    </p>
+  </div>
+</section>
+
+<!-- FABRICATION -->
+
+<section class="page" id="fabrication">
+  <div class="page-inner">
+    <div class="eyebrow">CREATURES · MATERIALS · MAKING</div>
+    <h2>FABRICATION</h2>
+    <div class="divider"></div>
+    <p class="page-intro">
+      Special effects and creature fabrication, including
+      sculpting, mould making, silicone and resin casting,
+      foam work, prosthetic techniques and 3D printing.
+    </p>
+
+    <div class="gallery">
+      <article class="project">
+        <div class="project-image"></div>
+        <h3>Vervoid Creature</h3>
+        <p>Creature fabrication and sculptural work.</p>
+      </article>
+      <article class="project">
+        <div class="project-image"></div>
+        <h3>Project title</h3>
+        <p>Add your project description here.</p>
+      </article>
+    </div>
+    <p class="placeholder-note">
+      Your fabrication photographs will go here.
+    </p>
+  </div>
+</section>
+
+<!-- SCENIC -->
+
+<section class="page" id="scenic">
+  <div class="page-inner">
+    <div class="eyebrow">ENVIRONMENTS · ATMOSPHERE · WORLDS</div>
+    <h2>SCENIC</h2>
+    <div class="divider"></div>
+    <p class="page-intro">
+      Creating atmosphere and bringing environments to life
+      through scenic painting, set dressing, practical details
+      and imaginative world-building.
+    </p>
+
+    <div class="gallery">
+      <article class="project">
+        <div class="project-image"></div>
+        <h3>Project title</h3>
+        <p>Add your project description here.</p>
+      </article>
+      <article class="project">
+        <div class="project-image"></div>
+        <h3>Project title</h3>
+        <p>Add your project description here.</p>
+      </article>
+    </div>
+    <p class="placeholder-note">
+      Your scenic photographs will go here.
+    </p>
+  </div>
+</section>
+
+<!-- AWARDS -->
+
+<section class="page" id="awards">
+  <div class="page-inner">
+    <div class="eyebrow">MILESTONES &amp; RECOGNITION</div>
+    <h2>AWARDS</h2>
+    <div class="divider"></div>
+
+    <div class="award-card">
+      <h3>Blizzard Entertainment — BlizzCon 2026</h3>
+      <p>
+        Winner of the Blizzard Entertainment community
+        art competition, recognised for Warcraft-inspired
+        orc bust artwork.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="page" id="contact">
+  <div class="page-inner">
+    <div class="eyebrow">LET'S MAKE SOMETHING WONDERFUL</div>
+    <h2>CONTACT</h2>
+    <div class="divider"></div>
+
+    <p class="page-intro">
+      Have a project in mind, an opportunity to discuss
+      or simply want to connect? I'd love to hear from you.
+    </p>
+
+    <div class="contact-links">
+      <a href="mailto:emmathystfx@gmail.com">EMAIL ME</a>
+      <a href="https://www.instagram.com/emmathyst_fx/"
+         target="_blank" rel="noopener noreferrer">
+        INSTAGRAM
+      </a>
+    </div>
+
+    <p class="contact-email">emmathystfx@gmail.com</p>
+  </div>
+</section>
+
+<footer>
+  EMMATHYST FX · CREATIVE PORTFOLIO
+</footer>
+
+<script>
+const ink = document.getElementById("ink");
+const navLinks = document.querySelectorAll("[data-page]");
+const home = document.getElementById("home");
+const pages = document.querySelectorAll(".page");
+
+let busy = false;
+
+function showPage(name, updateHistory = true) {
+  if (busy) return;
+
+  const destination = name === "home"
+    ? home
+    : document.getElementById(name);
+
+  if (!destination) return;
+
+  busy = true;
+  ink.className = "cover";
+
+  setTimeout(() => {
+    home.style.display = name === "home" ? "flex" : "none";
+
+    pages.forEach(page => {
+      page.classList.toggle("show", page.id === name);
+    });
+
+    navLinks.forEach(link => {
+      link.classList.toggle(
+        "active",
+        link.dataset.page === name
+      );
+    });
+
+    if (updateHistory) {
+      history.pushState({ page: name }, "", "#" + name);
+    }
+
+    window.scrollTo(0, 0);
+    ink.className = "reveal";
+
+    setTimeout(() => {
+      ink.className = "";
+      busy = false;
+    }, 800);
+
+  }, 720);
+}
+
+navLinks.forEach(link => {
+  link.addEventListener("click", event => {
+    event.preventDefault();
+    showPage(link.dataset.page);
+  });
+});
+
+window.addEventListener("popstate", () => {
+  const name = location.hash.slice(1) || "home";
+  showPage(name, false);
+});
+
+const initialPage = location.hash.slice(1);
+if (initialPage && document.getElementById(initialPage)) {
+  home.style.display = "none";
+
+  pages.forEach(page => {
+    page.classList.toggle("show", page.id === initialPage);
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      "active",
+      link.dataset.page === initialPage
+    );
+  });
+}
+</script>
+
 </body>
 </html>
