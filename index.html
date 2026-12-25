@@ -4,8 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-
 <title>Emmathyst FX | Props, Fabrication, Costume & SFX</title>
 
 <style>
@@ -19,8 +17,8 @@ html, body {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background: #090909;
-    font-family: Georgia, "Times New Roman", serif;
+    background: #080b09;
+    font-family: Georgia, serif;
 }
 
 .hero {
@@ -28,460 +26,247 @@ html, body {
     width: 100%;
     height: 100vh;
     height: 100svh;
-    min-height: 500px;
     overflow: hidden;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #090909;
+    isolation: isolate;
 }
 
-/* VERVOID PHOTOGRAPH */
-
-.background-image {
+/* Vervoid photograph */
+.background {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 42%;
-    opacity: 1;
-    filter: brightness(0.82) contrast(1.12) saturate(0.95);
+    z-index: -3;
+    background-image: url("EmmaEditv2-70.jpeg");
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    filter: brightness(1.08) contrast(1.28) saturate(1.3);
+    transform: scale(1.025);
 }
 
-/* DARK CINEMATIC EDGE SHADOWS */
-
-.dark-overlay {
+/* Subtle dark edges, keeping the centre visible */
+.edge-shade {
     position: absolute;
     inset: 0;
-    z-index: 1;
-    pointer-events: none;
-
+    z-index: -2;
     background:
-        linear-gradient(
-            to bottom,
-            rgba(0,0,0,0.35),
-            transparent 30%,
-            transparent 65%,
-            rgba(0,0,0,0.48)
-        ),
         radial-gradient(
             ellipse at center,
             transparent 35%,
-            rgba(0,0,0,0.48) 100%
+            rgba(3, 8, 5, 0.12) 68%,
+            rgba(2, 5, 3, 0.58) 100%
         );
-}
-
-/* DRIFTING SKYRIM-STYLE SMOKE */
-
-.smoke {
-    position: absolute;
-    inset: -35%;
-    z-index: 2;
     pointer-events: none;
-    opacity: 0.38;
-    filter: blur(48px);
-
-    background:
-        radial-gradient(
-            ellipse at 18% 45%,
-            rgba(190,190,190,0.30),
-            transparent 38%
-        ),
-        radial-gradient(
-            ellipse at 78% 32%,
-            rgba(155,155,155,0.25),
-            transparent 40%
-        ),
-        radial-gradient(
-            ellipse at 48% 80%,
-            rgba(135,145,135,0.20),
-            transparent 42%
-        );
-
-    animation: smokeDrift 30s ease-in-out infinite alternate;
 }
 
-@keyframes smokeDrift {
-    0% {
-        transform: translate(-4%, 3%) scale(1);
-    }
-
-    50% {
-        transform: translate(4%, -3%) scale(1.14);
-    }
-
-    100% {
-        transform: translate(-3%, 2%) scale(1.08);
-    }
-}
-
-/* SECOND LAYER OF MIST */
-
-.smoke::after {
-    content: "";
+/* Soft moving charcoal mist */
+.mist {
     position: absolute;
-    inset: 10%;
-
+    inset: -30%;
+    z-index: -1;
+    pointer-events: none;
     background:
-        radial-gradient(
-            ellipse at 30% 65%,
-            rgba(200,200,200,0.16),
-            transparent 36%
-        ),
-        radial-gradient(
-            ellipse at 75% 55%,
-            rgba(160,170,160,0.15),
-            transparent 38%
-        );
+        radial-gradient(ellipse at 20% 55%,
+        rgba(155, 160, 153, 0.15),
+        transparent 38%),
+        radial-gradient(ellipse at 75% 40%,
+        rgba(115, 125, 112, 0.12),
+        transparent 42%),
+        radial-gradient(ellipse at 55% 85%,
+        rgba(90, 105, 90, 0.12),
+        transparent 40%);
+    filter: blur(35px);
+    animation: mistDrift 24s ease-in-out infinite alternate;
+    opacity: 0.8;
+}
 
-    animation: mistDrift 22s ease-in-out infinite alternate;
+.mist.second {
+    opacity: 0.45;
+    animation: mistDriftTwo 32s ease-in-out infinite alternate;
+    filter: blur(55px);
 }
 
 @keyframes mistDrift {
     from {
-        transform: translate(3%, -2%) scale(1);
+        transform: translate(-4%, 2%) scale(1);
     }
-
     to {
-        transform: translate(-4%, 3%) scale(1.16);
+        transform: translate(5%, -3%) scale(1.12);
     }
 }
 
-/* FLOATING PINK BIOLUMINESCENT SPORES */
-
-.spores {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    pointer-events: none;
-    overflow: hidden;
+@keyframes mistDriftTwo {
+    from {
+        transform: translate(5%, -2%) scale(1.1);
+    }
+    to {
+        transform: translate(-5%, 3%) scale(1);
+    }
 }
 
+/* Floating pink spores */
 .spore {
     position: absolute;
-    width: 3px;
-    height: 3px;
+    width: 4px;
+    height: 4px;
     border-radius: 50%;
-    background: #ff9cde;
-
+    background: #f6a0c9;
     box-shadow:
-        0 0 6px 2px rgba(255,100,200,0.5),
-        0 0 14px rgba(255,70,190,0.25);
-
+        0 0 6px 2px rgba(255, 135, 195, 0.55),
+        0 0 15px rgba(255, 100, 180, 0.25);
     opacity: 0;
-    animation: floatSpore 12s ease-in-out infinite;
+    pointer-events: none;
+    animation: floatSpore 13s linear infinite;
 }
 
-.spore:nth-child(1) {
-    left: 8%;
-    top: 80%;
-    animation-delay: 0s;
-}
-
-.spore:nth-child(2) {
-    left: 18%;
-    top: 55%;
-    animation-delay: 2s;
-    animation-name: floatLeft;
-}
-
-.spore:nth-child(3) {
-    left: 30%;
-    top: 90%;
-    animation-delay: 4s;
-}
-
-.spore:nth-child(4) {
-    left: 42%;
-    top: 65%;
-    animation-delay: 1s;
-    animation-name: floatRight;
-}
-
-.spore:nth-child(5) {
-    left: 55%;
-    top: 85%;
-    animation-delay: 6s;
-}
-
-.spore:nth-child(6) {
-    left: 70%;
-    top: 60%;
-    animation-delay: 3s;
-    animation-name: floatLeft;
-}
-
-.spore:nth-child(7) {
-    left: 85%;
-    top: 80%;
-    animation-delay: 5s;
-}
-
-.spore:nth-child(8) {
-    left: 95%;
-    top: 50%;
-    animation-delay: 7s;
-    animation-name: floatRight;
-}
-
-.spore:nth-child(9) {
-    left: 15%;
-    top: 30%;
-    animation-delay: 8s;
-}
-
-.spore:nth-child(10) {
-    left: 35%;
-    top: 20%;
-    animation-delay: 3s;
-}
-
-.spore:nth-child(11) {
-    left: 65%;
-    top: 25%;
-    animation-delay: 9s;
-}
-
-.spore:nth-child(12) {
-    left: 80%;
-    top: 15%;
-    animation-delay: 4s;
-}
-
-.spore:nth-child(13) {
-    left: 5%;
-    top: 45%;
-    animation-delay: 6s;
-    width: 2px;
-    height: 2px;
-}
-
-.spore:nth-child(14) {
-    left: 25%;
-    top: 70%;
-    animation-delay: 10s;
-}
-
-.spore:nth-child(15) {
-    left: 48%;
-    top: 40%;
-    animation-delay: 5s;
-    width: 5px;
-    height: 5px;
-}
-
-.spore:nth-child(16) {
-    left: 75%;
-    top: 75%;
-    animation-delay: 2s;
-}
-
-.spore:nth-child(17) {
-    left: 92%;
-    top: 35%;
-    animation-delay: 8s;
-}
-
-.spore:nth-child(18) {
-    left: 58%;
-    top: 10%;
-    animation-delay: 11s;
-}
-
-.spore:nth-child(19) {
-    left: 12%;
-    top: 15%;
-    animation-delay: 7s;
-}
-
-.spore:nth-child(20) {
-    left: 88%;
-    top: 90%;
-    animation-delay: 1s;
-}
-
-/* NATURAL FLOATING MOVEMENT */
+.spore:nth-child(1) { left: 8%; top: 75%; animation-delay: 0s; }
+.spore:nth-child(2) { left: 18%; top: 42%; animation-delay: 3s; animation-name: floatLeft; }
+.spore:nth-child(3) { left: 29%; top: 85%; animation-delay: 6s; }
+.spore:nth-child(4) { left: 38%; top: 20%; animation-delay: 2s; animation-name: floatRight; }
+.spore:nth-child(5) { left: 48%; top: 72%; animation-delay: 5s; }
+.spore:nth-child(6) { left: 58%; top: 30%; animation-delay: 8s; animation-name: floatLeft; }
+.spore:nth-child(7) { left: 69%; top: 80%; animation-delay: 1s; }
+.spore:nth-child(8) { left: 79%; top: 48%; animation-delay: 7s; animation-name: floatRight; }
+.spore:nth-child(9) { left: 90%; top: 70%; animation-delay: 4s; }
+.spore:nth-child(10) { left: 14%; top: 15%; animation-delay: 9s; }
+.spore:nth-child(11) { left: 24%; top: 60%; animation-delay: 4s; animation-name: floatLeft; }
+.spore:nth-child(12) { left: 34%; top: 35%; animation-delay: 10s; }
+.spore:nth-child(13) { left: 44%; top: 90%; animation-delay: 2s; animation-name: floatRight; }
+.spore:nth-child(14) { left: 54%; top: 12%; animation-delay: 6s; }
+.spore:nth-child(15) { left: 64%; top: 58%; animation-delay: 11s; }
+.spore:nth-child(16) { left: 74%; top: 18%; animation-delay: 3s; animation-name: floatLeft; }
+.spore:nth-child(17) { left: 84%; top: 88%; animation-delay: 8s; }
+.spore:nth-child(18) { left: 94%; top: 32%; animation-delay: 5s; animation-name: floatRight; }
+.spore:nth-child(19) { left: 5%; top: 50%; animation-delay: 12s; }
+.spore:nth-child(20) { left: 52%; top: 45%; animation-delay: 9s; }
 
 @keyframes floatSpore {
     0% {
+        transform: translate(0, 25px) scale(0.5);
         opacity: 0;
-        transform: translate(0, 25px) scale(0.6);
     }
-
-    20% {
-        opacity: 0.75;
-    }
-
+    20% { opacity: 0.8; }
     50% {
-        opacity: 0.4;
-        transform: translate(20px, -45px) scale(1.1);
+        transform: translate(18px, -45px) scale(1);
+        opacity: 0.65;
     }
-
-    75% {
-        opacity: 0.8;
-    }
-
+    80% { opacity: 0.8; }
     100% {
+        transform: translate(-8px, -110px) scale(0.6);
         opacity: 0;
-        transform: translate(-15px, -100px) scale(0.7);
     }
 }
 
 @keyframes floatLeft {
     0% {
+        transform: translate(0, 20px) scale(0.5);
         opacity: 0;
-        transform: translate(0, 20px) scale(0.6);
     }
-
-    25% {
-        opacity: 0.8;
+    20% { opacity: 0.8; }
+    50% {
+        transform: translate(-35px, -45px) scale(1);
+        opacity: 0.7;
     }
-
-    60% {
-        opacity: 0.45;
-        transform: translate(-45px, -55px) scale(1.1);
-    }
-
     100% {
+        transform: translate(-65px, -110px) scale(0.6);
         opacity: 0;
-        transform: translate(-70px, -110px) scale(0.7);
     }
 }
 
 @keyframes floatRight {
     0% {
+        transform: translate(0, 20px) scale(0.5);
         opacity: 0;
-        transform: translate(0, 20px) scale(0.6);
     }
-
-    25% {
-        opacity: 0.8;
+    20% { opacity: 0.8; }
+    50% {
+        transform: translate(35px, -45px) scale(1);
+        opacity: 0.7;
     }
-
-    60% {
-        opacity: 0.4;
-        transform: translate(45px, -55px) scale(1.1);
-    }
-
     100% {
+        transform: translate(65px, -110px) scale(0.6);
         opacity: 0;
-        transform: translate(75px, -110px) scale(0.7);
     }
 }
 
-/* MAIN TITLE */
-
-.content {
+/* Main branding */
+.brand {
     position: relative;
-    z-index: 5;
-    text-align: center;
+    z-index: 2;
     width: 100%;
-    padding: 30px;
-    transform: translateY(2%);
+    padding: 30px 20px;
+    text-align: center;
 }
 
 h1 {
-    color: #dedbd0;
-    font-size: clamp(2.5rem, 8vw, 7rem);
-    font-weight: 500;
-    letter-spacing: 0.11em;
+    display: inline-block;
+    color: #eee9d9;
+    font-size: clamp(2.5rem, 8.5vw, 7rem);
+    font-weight: 700;
+    letter-spacing: 0.075em;
     line-height: 1.1;
-
     text-shadow:
-        0 2px 12px rgba(0,0,0,0.95),
-        0 0 18px rgba(100,150,100,0.08);
-
+        0 2px 8px rgba(0, 0, 0, 0.9),
+        0 0 22px rgba(0, 0, 0, 0.65);
     animation: greenGlitch 9s infinite;
 }
 
-/* SUBTLE EMERALD GLITCH */
-
 @keyframes greenGlitch {
-    0%, 88%, 91%, 100% {
-        transform: translateX(0);
-        text-shadow: 0 2px 12px rgba(0,0,0,0.9);
-        filter: none;
-    }
-
-    88.5% {
-        transform: translateX(-2px);
+    0%, 91%, 94%, 100% {
         text-shadow:
-            2px 0 rgba(100,180,115,0.7),
-            -2px 0 rgba(25,65,38,0.7),
-            0 0 15px rgba(70,180,95,0.4);
+            0 2px 8px rgba(0, 0, 0, 0.9),
+            0 0 22px rgba(0, 0, 0, 0.65);
     }
-
-    89% {
-        transform: translateX(2px);
+    92% {
         text-shadow:
-            -2px 0 rgba(100,180,115,0.7),
-            2px 0 rgba(25,65,38,0.7);
+            2px 0 rgba(80, 150, 90, 0.7),
+            -2px 0 rgba(0, 0, 0, 0.8);
     }
-
-    90% {
-        transform: translateX(0);
+    93% {
         text-shadow:
-            0 0 12px rgba(80,160,95,0.45);
+            -2px 0 rgba(80, 150, 90, 0.65),
+            2px 0 rgba(0, 0, 0, 0.8);
     }
 }
 
-/* SPECIALISMS */
-
 .subtitle {
-    margin-top: 24px;
-    color: #d4d0ca;
-    font-size: clamp(0.65rem, 1.7vw, 1.35rem);
-    letter-spacing: 0.28em;
-    font-weight: 400;
-    text-transform: uppercase;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.95);
+    margin-top: 28px;
+    color: #eee9d9;
+    font-size: clamp(0.7rem, 1.7vw, 1.2rem);
+    font-weight: bold;
+    letter-spacing: 0.2em;
+    line-height: 2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
 }
 
 .subtitle span {
-    color: #a45b83;
-    padding: 0 0.65em;
+    color: #e98ab8;
+    padding: 0 12px;
 }
 
-/* MOBILE */
-
+/* Mobile adjustments */
 @media (max-width: 600px) {
-    .background-image {
-        object-position: 50% center;
+    .background {
+        background-position: center center;
     }
 
-    .content {
-        padding: 20px;
+    .brand {
+        padding: 20px 12px;
     }
 
     h1 {
-        font-size: clamp(2.1rem, 10vw, 3.7rem);
-        letter-spacing: 0.06em;
+        letter-spacing: 0.035em;
     }
 
     .subtitle {
-        margin-top: 18px;
-        font-size: 0.65rem;
-        letter-spacing: 0.12em;
+        letter-spacing: 0.1em;
+        margin-top: 20px;
     }
 
     .subtitle span {
-        padding: 0 0.25em;
-    }
-
-    .smoke {
-        filter: blur(32px);
-    }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-    .smoke,
-    .smoke::after,
-    .spore,
-    h1 {
-        animation: none;
+        padding: 0 5px;
     }
 }
 
@@ -492,39 +277,33 @@ h1 {
 
 <main class="hero">
 
-    <img
-        class="background-image"
-        src="EmmaEditv2-70.jpeg"
-        alt="The Vervoid creature"
-    >
+    <div class="background"></div>
+    <div class="edge-shade"></div>
+    <div class="mist"></div>
+    <div class="mist second"></div>
 
-    <div class="dark-overlay"></div>
-    <div class="smoke"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
+    <div class="spore"></div>
 
-    <div class="spores" aria-hidden="true">
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-        <div class="spore"></div>
-    </div>
-
-    <section class="content">
+    <section class="brand">
         <h1>EMMATHYST FX</h1>
 
         <p class="subtitle">
