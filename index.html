@@ -4,434 +4,342 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#171a17">
-<title>Emmathyst FX | Practical Effects & Creature Design</title>
-<meta name="description" content="Independent special effects, prosthetics, creature design and fabrication by Emmathyst FX.">
+<meta name="theme-color" content="#080707">
+
+<title>Emmathyst FX | Props, Fabrication, Costume & SFX</title>
 
 <style>
-:root {
-  --bg: #171a17;
-  --panel: #242a23;
-  --cream: #eeeade;
-  --muted: #aaa99d;
-  --green: #a0aa83;
-  --line: #393e35;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--cream);
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.6;
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #080707;
+    font-family: Georgia, "Times New Roman", serif;
 }
-
-a { color: inherit; text-decoration: none; }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 7%;
-  border-bottom: 1px solid var(--line);
-}
-
-.logo {
-  font-size: 21px;
-  font-weight: 800;
-  letter-spacing: -1px;
-}
-
-.logo span { color: var(--green); }
-
-nav { display: flex; gap: 30px; }
-
-nav a {
-  color: var(--muted);
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-}
-
-nav a:hover { color: var(--green); }
 
 .hero {
-  min-height: 610px;
-  padding: 110px 9% 90px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: radial-gradient(ellipse at 85% 35%, #354032 0%, transparent 45%);
-  border-bottom: 1px solid var(--line);
+    position: relative;
+    width: 100%;
+    height: 100svh;
+    min-height: 500px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #080707;
 }
 
-.eyebrow {
-  color: var(--green);
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  font-size: 11px;
-  margin-bottom: 25px;
+/* Vervoid background footage */
+
+.background-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.68;
+    filter: brightness(0.65) saturate(0.85);
 }
 
-.hero h1 {
-  font-size: clamp(65px, 12vw, 145px);
-  line-height: .88;
-  letter-spacing: -9px;
-  font-weight: 800;
+/* Dark cinematic overlay */
+
+.dark-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(0,0,0,0.35),
+            transparent 35%,
+            rgba(0,0,0,0.45)
+        ),
+        radial-gradient(
+            ellipse at center,
+            transparent 10%,
+            rgba(0,0,0,0.72) 100%
+        );
 }
 
-.hero h1 span {
-  color: var(--green);
-  display: block;
+/* Slow drifting smoke */
+
+.smoke {
+    position: absolute;
+    inset: -30%;
+    pointer-events: none;
+    opacity: 0.32;
+    filter: blur(45px);
+    background:
+        radial-gradient(
+            ellipse at 20% 45%,
+            rgba(145,145,145,0.24),
+            transparent 38%
+        ),
+        radial-gradient(
+            ellipse at 75% 35%,
+            rgba(120,120,120,0.22),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 50% 85%,
+            rgba(110,110,110,0.18),
+            transparent 40%
+        );
+    animation: smokeDrift 24s ease-in-out infinite alternate;
 }
 
-.hero-description {
-  margin-top: 35px;
-  color: var(--muted);
-  font-size: 16px;
-  max-width: 440px;
+@keyframes smokeDrift {
+    0% {
+        transform: translate(-3%, 2%) scale(1);
+    }
+    50% {
+        transform: translate(3%, -2%) scale(1.12);
+    }
+    100% {
+        transform: translate(-2%, 3%) scale(1.05);
+    }
 }
 
-.hero-links {
-  display: flex;
-  gap: 25px;
-  margin-top: 35px;
-  flex-wrap: wrap;
+/* Floating pink bioluminescent spores */
+
+.spores {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
 }
 
-.button {
-  display: inline-block;
-  padding: 14px 23px;
-  background: var(--green);
-  color: #171a17;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+.spore {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #ff8bdc;
+    box-shadow:
+        0 0 7px 2px rgba(255,80,190,0.65),
+        0 0 16px rgba(255,70,190,0.3);
+    opacity: 0;
+    animation: floatSpore 12s ease-in-out infinite;
 }
 
-.text-link {
-  padding: 14px 0;
-  font-size: 11px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-  border-bottom: 1px solid var(--green);
+.spore:nth-child(1) {
+    left: 12%;
+    top: 65%;
+    animation-delay: 0s;
 }
 
-section { padding: 95px 9%; }
-
-.section-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 20px;
-  margin-bottom: 45px;
+.spore:nth-child(2) {
+    left: 25%;
+    top: 22%;
+    animation-delay: 3s;
 }
 
-.section-number {
-  color: var(--green);
-  font-size: 11px;
-  letter-spacing: 2px;
+.spore:nth-child(3) {
+    left: 78%;
+    top: 30%;
+    animation-delay: 5s;
 }
 
-h2 {
-  font-size: clamp(36px, 6vw, 65px);
-  letter-spacing: -3px;
-  line-height: 1;
+.spore:nth-child(4) {
+    left: 88%;
+    top: 72%;
+    animation-delay: 1s;
 }
 
-.section-intro {
-  color: var(--muted);
-  max-width: 350px;
-  font-size: 14px;
+.spore:nth-child(5) {
+    left: 60%;
+    top: 82%;
+    animation-delay: 7s;
 }
 
-.projects {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 35px 25px;
+.spore:nth-child(6) {
+    left: 42%;
+    top: 15%;
+    animation-delay: 4s;
 }
 
-.project-image {
-  height: 340px;
-  background: var(--panel);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  color: var(--green);
-  font-size: 12px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
+.spore:nth-child(7) {
+    left: 7%;
+    top: 38%;
+    animation-delay: 8s;
 }
 
-.project-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.spore:nth-child(8) {
+    left: 94%;
+    top: 48%;
+    animation-delay: 2s;
 }
 
-.project-info {
-  display: flex;
-  justify-content: space-between;
-  padding-top: 17px;
-  gap: 10px;
+@keyframes floatSpore {
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.7);
+    }
+    20% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 0.45;
+        transform: translateY(-35px) translateX(15px) scale(1.1);
+    }
+    80% {
+        opacity: 0.7;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-80px) translateX(-10px) scale(0.6);
+    }
 }
 
-.project-info h3 { font-size: 20px; }
+/* Main title */
 
-.project-info p {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 4px;
+.content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    width: 100%;
+    padding: 30px;
+    transform: translateY(2%);
 }
 
-.project-arrow { color: var(--green); }
-
-.about {
-  background: var(--cream);
-  color: var(--bg);
+h1 {
+    color: #e9d9df;
+    font-size: clamp(2.5rem, 8vw, 7rem);
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    line-height: 1.1;
+    text-shadow:
+        0 2px 12px rgba(0,0,0,0.9),
+        0 0 25px rgba(180,80,130,0.15);
+    animation: titleGlitch 9s infinite;
 }
 
-.about .section-number { color: #596b4d; }
+/* Occasional subtle glitch */
 
-.about-content {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  margin-top: 40px;
+@keyframes titleGlitch {
+    0%, 92%, 94%, 100% {
+        transform: translateX(0);
+        text-shadow:
+            0 2px 12px rgba(0,0,0,0.9),
+            0 0 25px rgba(180,80,130,0.15);
+    }
+    92.5% {
+        transform: translateX(2px);
+        text-shadow:
+            -2px 0 rgba(255,80,170,0.5),
+            2px 0 rgba(130,90,180,0.3);
+    }
+    93% {
+        transform: translateX(-2px);
+    }
+    93.5% {
+        transform: translateX(1px);
+    }
 }
 
-.about-content p {
-  font-size: 17px;
-  line-height: 1.9;
+/* Specialisms */
+
+.subtitle {
+    margin-top: 24px;
+    color: #e5dce0;
+    font-size: clamp(0.65rem, 1.7vw, 1.35rem);
+    letter-spacing: 0.28em;
+    font-weight: 400;
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.9);
 }
 
-.about-note {
-  color: #60645a;
-  font-size: 14px !important;
+.subtitle span {
+    color: #d65a9e;
+    padding: 0 0.65em;
 }
 
-.skills {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  margin-top: 55px;
-  border-top: 1px solid #c7c6b9;
+/* Mobile adjustments */
+
+@media (max-width: 600px) {
+    .background-video {
+        object-position: 50% center;
+    }
+
+    .content {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: clamp(2.1rem, 10vw, 3.7rem);
+        letter-spacing: 0.06em;
+    }
+
+    .subtitle {
+        margin-top: 18px;
+        font-size: 0.65rem;
+        letter-spacing: 0.12em;
+    }
+
+    .subtitle span {
+        padding: 0 0.25em;
+    }
+
+    .smoke {
+        filter: blur(30px);
+    }
 }
 
-.skill {
-  padding: 23px 15px 23px 0;
-  border-bottom: 1px solid #c7c6b9;
-  font-size: 13px;
-}
-
-.award {
-  background: var(--panel);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-  flex-wrap: wrap;
-}
-
-.award h2 { max-width: 600px; }
-
-.award p {
-  color: var(--muted);
-  margin-top: 15px;
-  max-width: 500px;
-}
-
-.contact { text-align: center; }
-
-.contact h2 {
-  font-size: clamp(45px, 8vw, 90px);
-  margin: 25px 0;
-}
-
-.contact p {
-  color: var(--muted);
-  margin-bottom: 30px;
-}
-
-footer {
-  border-top: 1px solid var(--line);
-  padding: 30px 7%;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-@media(max-width: 700px) {
-  header { padding: 20px 6%; }
-  nav { gap: 12px; }
-  nav a { font-size: 9px; }
-  .hero { padding: 100px 7%; min-height: 520px; }
-  .hero h1 { letter-spacing: -5px; }
-  section { padding: 70px 7%; }
-  .projects { grid-template-columns: 1fr; }
-  .project-image { height: 290px; }
-  .about-content { grid-template-columns: 1fr; gap: 20px; }
-  .skills { grid-template-columns: repeat(2, 1fr); }
-  .section-top { align-items: start; flex-direction: column; }
+@media (prefers-reduced-motion: reduce) {
+    .smoke,
+    .spore,
+    h1 {
+        animation: none;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <a href="#" class="logo">EMMATHYST<span>FX.</span></a>
-  <nav>
-    <a href="#work">Work</a>
-    <a href="#about">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+<main class="hero">
 
-<main>
+    <!-- Add your Vervoid video as vervoid.mp4 -->
+    <video class="background-video"
+           autoplay
+           muted
+           loop
+           playsinline
+           poster="">
+        <source src="vervoid.mp4" type="video/mp4">
+    </video>
 
-<div class="hero">
-  <p class="eyebrow">Independent Creative Studio · Special Effects</p>
-  <h1>IMAGINED<span>INTO LIFE.</span></h1>
-  <p class="hero-description">
-    Practical effects, creature design and imaginative fabrication.
-    Creating extraordinary things through hands-on craft.
-  </p>
-  <div class="hero-links">
-    <a href="#work" class="button">Explore my work ↗</a>
-    <a href="#about" class="text-link">Discover the artist</a>
-  </div>
-</div>
+    <div class="dark-overlay"></div>
+    <div class="smoke"></div>
 
-<section id="work">
-  <div class="section-top">
-    <div>
-      <p class="section-number">01 / SELECTED WORK</p>
-      <h2>THE PORTFOLIO.</h2>
+    <div class="spores" aria-hidden="true">
+        <div class="spore"></div>
+        <div class="spore"></div>
+        <div class="spore"></div>
+        <div class="spore"></div>
+        <div class="spore"></div>
+        <div class="spore"></div>
+        <div class="spore"></div>
+        <div class="spore"></div>
     </div>
-    <p class="section-intro">
-      A collection of projects exploring practical effects,
-      sculptural techniques and imaginative world-building.
-    </p>
-  </div>
 
-  <div class="projects">
+    <section class="content">
+        <h1>EMMATHYST FX</h1>
 
-    <article>
-      <div class="project-image">Project photograph coming soon</div>
-      <div class="project-info">
-        <div>
-          <h3>Creature Design</h3>
-          <p>Sculpture · Character Development</p>
-        </div>
-        <span class="project-arrow">↗</span>
-      </div>
-    </article>
-
-    <article>
-      <div class="project-image">Project photograph coming soon</div>
-      <div class="project-info">
-        <div>
-          <h3>Mermaid</h3>
-          <p>Silicone · Fabrication · Costume</p>
-        </div>
-        <span class="project-arrow">↗</span>
-      </div>
-    </article>
-
-    <article>
-      <div class="project-image">Project photograph coming soon</div>
-      <div class="project-info">
-        <div>
-          <h3>Vervoid</h3>
-          <p>Puppetry · Creature Fabrication</p>
-        </div>
-        <span class="project-arrow">↗</span>
-      </div>
-    </article>
-
-    <article>
-      <div class="project-image">Project photograph coming soon</div>
-      <div class="project-info">
-        <div>
-          <h3>Orc Busts</h3>
-          <p>Sculpture · Character Art</p>
-        </div>
-        <span class="project-arrow">↗</span>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section class="about" id="about">
-  <p class="section-number">02 / THE ARTIST</p>
-  <h2>CRAFTED WITH<br>IMAGINATION.</h2>
-
-  <div class="about-content">
-    <p>
-      Emmathyst FX is the creative portfolio of a multidisciplinary
-      practical effects artist with a passion for bringing imaginative
-      ideas into the physical world.
-    </p>
-    <p class="about-note">
-      Working across prosthetics, creature design, sculpture and
-      fabrication, with an interest in the detail, material and
-      craftsmanship that bring characters and concepts to life.
-    </p>
-  </div>
-
-  <div class="skills">
-    <div class="skill">01 — Prosthetics</div>
-    <div class="skill">02 — Creature Design</div>
-    <div class="skill">03 — Sculpting</div>
-    <div class="skill">04 — Mould Making</div>
-    <div class="skill">05 — Silicone & Latex</div>
-    <div class="skill">06 — Fabrication</div>
-    <div class="skill">07 — Props & Puppetry</div>
-    <div class="skill">08 — Art Finishing</div>
-    <div class="skill">09 — Painting</div>
-  </div>
-</section>
-
-<section class="award">
-  <div>
-    <p class="section-number">03 / RECOGNITION</p>
-    <h2>BLIZZARD<br>ART CONTEST.</h2>
-    <p>
-      Recognised for creative work in Blizzard Entertainment's
-      community art competition, culminating in a BlizzCon win.
-    </p>
-  </div>
-  <a href="#contact" class="button">Get in touch ↗</a>
-</section>
-
-<section class="contact" id="contact">
-  <p class="section-number">04 / LET'S CREATE SOMETHING</p>
-  <h2>HAVE AN IDEA?</h2>
-  <p>For collaborations, creative opportunities and enquiries.</p>
-  <a href="mailto:hello@emmathystfx.com" class="button">
-    Get in touch ↗
-  </a>
-</section>
+        <p class="subtitle">
+            PROPS <span>|</span>
+            FABRICATION <span>|</span>
+            COSTUME <span>|</span>
+            SFX
+        </p>
+    </section>
 
 </main>
-
-<footer>
-  <span>© 2026 EMMATHYST FX</span>
-  <span>INDEPENDENT CREATIVE STUDIO</span>
-  <a href="https://www.instagram.com/emmathyst_fx/">
-    INSTAGRAM ↗
-  </a>
-</footer>
 
 </body>
 </html>
