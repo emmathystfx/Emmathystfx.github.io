@@ -224,12 +224,6 @@ nav {
 
 .page.show {
   display: block;
-  animation: pageAppear .5s ease;
-}
-
-@keyframes pageAppear {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 .page-inner {
@@ -418,38 +412,106 @@ nav {
   letter-spacing: 1px;
 }
 
-/* INK TRANSITION */
+/* MOON MOTH TRANSITION */
 
-#ink {
+#moonflight {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: 19; /* Keep the navigation above the artwork. */
+  overflow: hidden;
   pointer-events: none;
-  background: #050605;
-  visibility: hidden;
-  transform: scaleY(0);
-  transform-origin: top;
-  filter: url(#ink-edge);
+  contain: strict;
 }
 
-#ink.cover {
-  visibility: visible;
-  animation: inkCover .7s ease-in forwards;
+.twilight, .stardust {
+  position: absolute;
+  inset: 0;
 }
 
-#ink.reveal {
-  visibility: visible;
-  transform: scaleY(1);
-  transform-origin: bottom;
-  animation: inkReveal .75s ease-out forwards;
+.twilight {
+  background:
+    radial-gradient(ellipse at 50% 49%, #8e507f 0%, #632e674f 34%, transparent 67%),
+    radial-gradient(ellipse at 80% 110%, #303460, transparent 55%),
+    radial-gradient(ellipse at 4% 15%, #55334f, transparent 48%),
+    #1e142e;
 }
 
-@keyframes inkCover {
-  to { transform: scaleY(1); }
+.moon {
+  --x: 0px;
+  --y: -240px;
+  --bank: 0rad;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(78vmin, 640px);
+  height: auto;
+  overflow: visible;
 }
 
-@keyframes inkReveal {
-  to { transform: scaleY(0); }
+.halo {
+  animation: orbit 690ms ease-out both;
+}
+
+@keyframes orbit {
+  0% { opacity: 0; transform: scale(.46) rotate(-32deg); }
+  38% { opacity: .95; }
+  100% { opacity: 0; transform: scale(1.42) rotate(16deg); }
+}
+
+.takeoff {
+  animation: seekLink 560ms cubic-bezier(.48,.02,.52,1) 380ms both;
+}
+
+@keyframes seekLink {
+  from { transform: translate(0,0); }
+  to { transform: translate(var(--x),var(--y)); }
+}
+
+.moth {
+  animation: flight 940ms linear both;
+}
+
+@keyframes flight {
+  0%   { opacity: 0; transform: translate(-54px,120px) rotate(28deg) scale(.1); }
+  15%  { opacity: .9; transform: translate(-6px,21px) rotate(8deg) scale(.81); }
+  28%  { opacity: 1; transform: translate(0,0) rotate(-3deg) scale(1); }
+  43%  { transform: translate(-8px,-8px) rotate(-10deg) scale(1.04); }
+  62%  { transform: translate(-11px,-16px) rotate(var(--bank)) scale(.74); }
+  84%  { opacity: 1; transform: translate(4px,0) rotate(var(--bank)) scale(.24); }
+  100% { opacity: 0; transform: translate(0,0) rotate(0deg) scale(.04); }
+}
+
+.wings {
+  animation: flutter 190ms ease-in-out infinite;
+}
+
+@keyframes flutter {
+  0%, 100% { transform: scale(.35,.93); }
+  36%, 60% { transform: scale(1,1); }
+}
+
+.stardust i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  animation: drift var(--life) ease-out var(--delay) both;
+}
+
+.stardust .star {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 59% 39%, 90% 50%, 59% 59%, 50% 100%, 41% 59%, 10% 50%, 41% 39%);
+}
+
+@keyframes drift {
+  0% { opacity: 0; transform: rotate(var(--angle)) translateY(0) scale(.1); }
+  28% { opacity: 1; }
+  55% { opacity: .9; }
+  100% { opacity: 0; transform: rotate(calc(var(--angle) + 28deg)) translateY(var(--reach)) scale(1.3); }
 }
 
 footer {
@@ -473,8 +535,8 @@ footer {
 
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 }
@@ -483,19 +545,87 @@ footer {
 
 <body>
 
-<svg width="0" height="0" aria-hidden="true"
-     style="position:absolute">
-  <filter id="ink-edge">
-    <feTurbulence type="fractalNoise"
-      baseFrequency=".012 .035"
-      numOctaves="2"
-      seed="8" result="noise"/>
-    <feDisplacementMap in="SourceGraphic"
-      in2="noise" scale="32"/>
-  </filter>
-</svg>
+<!-- Decorative only. Navigation remains clickable throughout the transition. -->
+<div id="moonflight" hidden aria-hidden="true">
+  <div class="twilight"></div>
+  <div class="stardust"></div>
+  <svg class="moon" viewBox="-240 -240 480 480" fill="none"
+       xmlns="http://www.w3.org/2000/svg" focusable="false">
+    <defs>
+      <linearGradient id="silk" x1="0" y1="1" x2=".86" y2=".08">
+        <stop stop-color="#612c6a"/>
+        <stop offset=".36" stop-color="#b55297"/>
+        <stop offset=".71" stop-color="#f69ccd"/>
+        <stop offset="1" stop-color="#ffdfb8"/>
+      </linearGradient>
+      <linearGradient id="train" x1=".1" y1="0" x2=".64" y2="1">
+        <stop stop-color="#542456"/>
+        <stop offset=".52" stop-color="#c47dbd"/>
+        <stop offset="1" stop-color="#ffddb2"/>
+      </linearGradient>
+      <radialGradient id="aura">
+        <stop stop-color="#ffabbd" stop-opacity=".42"/>
+        <stop offset=".38" stop-color="#df70b0" stop-opacity=".22"/>
+        <stop offset="1" stop-color="#953dd1" stop-opacity="0"/>
+      </radialGradient>
+      <path id="glint" d="M0-12 Q1-1 8 0 Q1 1 0 12 Q-1 1-8 0 Q-1-1 0-12Z" fill="#ffedbf"/>
+      <!-- One half of the moth, mirrored at the thorax. -->
+      <g id="wing" stroke-linejoin="round">
+        <path fill="url(#train)" stroke="#ffdbb8" stroke-width="1.25"
+          d="M2 0 Q54-35 68 3 C70 16 64 27 55 33 C39 44 53 76 72 93
+             C45 87 30 51 24 45 Q7 41 2 0Z"/>
+        <path fill="#53214c" d="M6 5 Q21 48 41 35 Q61 26 63 9 Q49 31 30 27Z"/>
+        <path stroke="#ffe3ae" d="M8 6 Q35 41 53 20 M35 35 Q40 59 56 75"/>
+        <circle cx="32" cy="15" r="10" fill="#442341" stroke="#fed7aa"/>
+        <use href="#glint" transform="translate(32 15) scale(.7)"/>
+        <path fill="url(#silk)" stroke="#ffe2b5" stroke-width="1.4"
+          d="M3-10 C28-57 66-48 103-70 C99-55 96-43 90-37
+             Q89-24 78-20 Q76-10 65-8 Q58 4 46 0 Q35 10 21 3 L3-2Z"/>
+        <path fill="#722f60"
+          d="M5-8 C33-51 62-42 101-68 C70-36 43-43 5-8Z
+             M8-2 Q45-2 92-45 Q74-17 61-15 Q49-5 40-6 Q26 3 8-2Z"/>
+        <path stroke="#fff1c7" stroke-width=".9" opacity=".9"
+          d="M6-7 Q40-39 86-51 M6-4 Q57-8 92-44 M21-8 Q40-18 47-34
+             M41-9 L46 0 M61-17 L65-8 M74-27 L78-20 M86-39 L90-37"/>
+        <circle cx="49" cy="-27" r="12" fill="#58254d" stroke="#ffdda9" stroke-width="1.6"/>
+        <path fill="#ffedbf" d="M51-35 A8 8 0 1 0 56-23 A7 7 0 0 1 51-35Z"/>
+        <circle fill="#fff7d3" cx="53" cy="-29" r="1.7"/>
+        <g fill="#fff1cb">
+          <circle cx="69" cy="-37" r="2.6"/><circle cx="77" cy="-43" r="1.6"/>
+          <circle cx="28" cy="-19" r="2"/><circle cx="21" cy="-15" r="1.2"/>
+          <circle cx="32" cy="0" r="1.5"/><circle cx="47" cy="-5" r="1.5"/>
+          <circle cx="58" cy="-10" r="1.5"/><circle cx="45" cy="28" r="1.6"/>
+        </g>
+      </g>
+    </defs>
 
-<div id="ink"></div>
+    <g class="halo" stroke="#ffd7a5">
+      <circle r="133" stroke-width=".65" opacity=".62"/>
+      <circle r="142" stroke-dasharray=".65 6.11" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M-115-83 A142 142 0 0 1-12-141 M115 83 A142 142 0 0 1 12 141"/>
+      <path d="M0-158 L6-142 0-126-6-142Z M0 158 L6 142 0 126-6 142Z" fill="#ffe6b3"/>
+      <use href="#glint" x="-142"/><use href="#glint" x="142"/>
+    </g>
+    <g class="takeoff">
+      <g class="moth">
+        <circle r="211" fill="url(#aura)"/>
+        <g class="wings">
+          <use href="#wing"/>
+          <use href="#wing" transform="scale(-1 1)"/>
+        </g>
+        <g stroke="#fff0c8" stroke-width="1.45" stroke-linecap="round">
+          <path d="M-2-13 Q-5-35-22-42 M2-13 Q5-35 22-42"/>
+          <path d="M-3-18 Q-14-25-18-40 M3-18 Q14-25 18-40" stroke-width=".9"/>
+          <path fill="#cc866e" d="M-4 0 Q-5 24 0 36 Q5 24 4 0Z"/>
+          <path d="M-4 12 H4 M-3 18 H3 M-2 24 H2"/>
+          <ellipse rx="5.4" ry="13" cy="-3" fill="#ffe5b2"/>
+          <circle cy="-16" r="3.5" fill="#fff4ce"/>
+        </g>
+        <use href="#glint" transform="translate(0 -60) scale(.84)"/>
+      </g>
+    </g>
+  </svg>
+</div>
 
 <nav>
   <div class="nav-links">
@@ -747,81 +877,133 @@ footer {
 </footer>
 
 <script>
-const ink = document.getElementById("ink");
 const navLinks = document.querySelectorAll("[data-page]");
 const home = document.getElementById("home");
 const pages = document.querySelectorAll(".page");
+const flight = document.getElementById("moonflight");
+const twilight = flight.querySelector(".twilight");
+const dust = flight.querySelector(".stardust");
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
-let busy = false;
+const sections = new Set(Array.from(navLinks, link => link.dataset.page));
+let selected;
+let cover, reveal;
 
-function showPage(name, updateHistory = true) {
-  if (busy) return;
+// Distribute the sparks in a spiral. Reuse the same elements on every visit.
+function makeStardust() {
+  const colours = ["#ffe3ad", "#ffa6d6", "#ffeade", "#dbbbff"];
+  const count = Math.min(innerWidth, innerHeight) < 600 ? 60 : 90;
+  for (let i = 0; i < count; i++) {
+    const spark = document.createElement("i");
+    const star = i % 5 === 0;
+    if (star) spark.className = "star";
+    spark.style.color = colours[i % colours.length];
+    spark.style.setProperty("--size", (star ? 12 + i % 12 : 1 + i % 3) + "px");
+    spark.style.setProperty("--angle", i * 137.5 + "deg");
+    spark.style.setProperty("--reach", 18 + (i * 17) % 48 + "vmin");
+    spark.style.setProperty("--life", 520 + (i * 47) % 250 + "ms");
+    spark.style.setProperty("--delay", (i * 31) % 165 + "ms");
+    dust.append(spark);
+  }
+}
 
-  const destination = name === "home"
-    ? home
-    : document.getElementById(name);
+// Convert the selected link's underline to the drawing's coordinate system.
+function aimFlight() {
+  const moon = flight.querySelector(".moon");
+  const link = document.querySelector("nav .active").getBoundingClientRect();
+  const point = moon.createSVGPoint();
+  point.x = link.left + link.width / 2;
+  point.y = link.bottom + 8;
+  const matrix = moon.getScreenCTM();
+  if (!matrix) return;
+  const { x, y } = point.matrixTransform(matrix.inverse());
+  moon.style.setProperty("--x", x + "px");
+  moon.style.setProperty("--y", y + "px");
+  moon.style.setProperty("--bank", Math.atan2(x, -y) + "rad");
+}
 
-  if (!destination) return;
+function renderPage() {
+  home.style.display = selected === "home" ? "flex" : "none";
+  pages.forEach(page => page.classList.toggle("show", page.id === selected));
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
 
-  busy = true;
-  ink.className = "cover";
+function finishFlight() {
+  if (cover) {
+    cover.onfinish = null;
+    cover.cancel();
+    cover = null;
+    renderPage();
+  }
+  if (reveal) {
+    reveal.onfinish = null;
+    reveal.cancel();
+    reveal = null;
+  }
+  flight.hidden = true;
+}
 
-  setTimeout(() => {
-    home.style.display = name === "home" ? "flex" : "none";
+function showPage(name, animate = true) {
+  selected = sections.has(name) ? name : "home";
+  navLinks.forEach(link => {
+    const active = link.dataset.page === selected;
+    link.classList.toggle("active", active);
+    if (active) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
 
-    pages.forEach(page => {
-      page.classList.toggle("show", page.id === name);
-    });
+  // While the mist is gathering, a second tap changes the destination.
+  if (cover) return;
+  if (!animate || reducedMotion.matches || !twilight.animate) {
+    renderPage();
+    return;
+  }
 
-    navLinks.forEach(link => {
-      link.classList.toggle(
-        "active",
-        link.dataset.page === name
-      );
-    });
-
-    if (updateHistory) {
-      history.pushState({ page: name }, "", "#" + name);
-    }
-
-    window.scrollTo(0, 0);
-    ink.className = "reveal";
-
-    setTimeout(() => {
-      ink.className = "";
-      busy = false;
-    }, 800);
-
-  }, 720);
+  // Reuse any remaining colour if a new trip begins during the fade.
+  let opacity = 0;
+  if (reveal) {
+    opacity = Number(getComputedStyle(twilight).opacity);
+    finishFlight();
+    // Reset the CSS keyframes even when two clicks share a frame.
+    flight.getBoundingClientRect();
+  }
+  if (!dust.childElementCount) makeStardust();
+  flight.hidden = false;
+  cover = twilight.animate({ opacity: [opacity, 1] }, { duration: 250, easing: "ease-in-out" });
+  cover.onfinish = () => {
+    cover = null;
+    renderPage();
+    aimFlight();
+    // Let the last sparks drift after the background has cleared.
+    reveal = twilight.animate([
+      { opacity: 1 }, { opacity: 0, offset: .6 }, { opacity: 0 }
+    ], { duration: 690, easing: "linear", fill: "forwards" });
+    reveal.onfinish = finishFlight;
+  };
 }
 
 navLinks.forEach(link => {
   link.addEventListener("click", event => {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    showPage(link.dataset.page);
+    const name = link.dataset.page;
+    if (name === selected) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
+    history.pushState({ page: name }, "", "#" + name);
+    showPage(name);
   });
 });
 
-window.addEventListener("popstate", () => {
-  const name = location.hash.slice(1) || "home";
-  showPage(name, false);
-});
-
-const initialPage = location.hash.slice(1);
-if (initialPage && document.getElementById(initialPage)) {
-  home.style.display = "none";
-
-  pages.forEach(page => {
-    page.classList.toggle("show", page.id === initialPage);
-  });
-
-  navLinks.forEach(link => {
-    link.classList.toggle(
-      "active",
-      link.dataset.page === initialPage
-    );
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.addEventListener("popstate", () => showPage(location.hash.slice(1)));
+if (reducedMotion.addEventListener) {
+  reducedMotion.addEventListener("change", () => {
+    if (reducedMotion.matches) finishFlight();
   });
 }
+showPage(location.hash.slice(1), false);
 </script>
 
 </body>
